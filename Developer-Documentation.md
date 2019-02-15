@@ -19,7 +19,7 @@ make
 4) Install:
 
 ```terminal
-cp libnss_aad.so.2 /usr/local/lib
+cp libnss_aad.so.2 /lib/x86_64-linux-gnu/
 ```
 
 ## Configuration
