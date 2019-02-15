@@ -1,0 +1,99 @@
+**Note: this documentation is for maintainers, and is updated frequently; for official documentation please consult the `libnss_aad` [README](https://github.com/CyberNinjas/libnss_aad/blob/master/README.md#libnss_aad).**
+
+## Compiling
+
+1) Fetch source code:
+
+```terminal
+git clone https://github.com/CyberNinjas/libnss_aad
+
+cd libnss_aad
+```
+
+2) Compile:
+
+```terminal
+make
+```
+
+4) Install:
+
+```terminal
+cp libnss_aad.so.2 /usr/local/lib
+```
+
+## Configuration
+
+1) Azure:
+
+- Login to the [Microsoft Azure Portal](portal.azure.com).
+
+- In the sidebar on the left, navigate to "Azure Active Directory", then choose "App registrations (Preview)", then select "New registration".
+
+  - Choose a Name e.g. `Name Service Switch for Azure Active Directory`.
+
+  - For Supported account types select `Accounts in this organizational directory only (Organization Name)`.
+
+- Next click "Register", down at the bottom.
+
+- From the "Overview" page, under "Manage", select "Authentication".
+
+  - For "Supported account types":
+
+    - Select `Accounts in this organizational directory only (Organization Name)`.
+
+- Next, click "Save", back up near the top.
+
+- From the "Overview" page, under "Manage", select "API permissions".
+
+  - Delete any existing permissions (The delegated permission, `Microsoft Graph (1)`, `User.Read` seems to be added by default).
+
+  **NOTE: This module makes use of the `Windows Azure Active Directory` API, not the `Microsoft Graph` API** ([#8](https://github.com/CyberNinjas/pam_aad/issues/8)).
+
+  - Select "Add a permission", then under "Supported legacy APIs", choose `Azure Active Directory Graph`.
+
+    - Choose "Application permissions".
+
+    - Under "Select permissions", choose `Directory.Read.All`.
+
+2) libnss:
+
+`/etc/libnss-aad.conf`
+
+```mustache
+{
+  "client": {
+    "id": "{{client_id}}",
+    "secret": "{{client_secret}}"
+  },
+  "domain": "{{domain}}"
+}
+```
+
+`/etc/nsswitch.conf`
+
+```
+passwd:         compat aad
+```
+
+## Tools
+
+- [id](https://www.gnu.org/software/coreutils/manual/coreutils.html#id-invocation)
+
+- [getent](https://en.wikipedia.org/wiki/Getent)
+
+Examples:
+
+    id $(whoami)
+
+    gentent passwd $(whoami)
+
+## Resources
+
+- [Azure Active Directory Documentation](https://docs.microsoft.com/en-us/azure/active-directory)
+
+- [Service to service calls using client credentials (shared secret or certificate)](https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow)
+
+- [Azure AD v2.0 Protocols (Postman Collection)](https://app.getpostman.com/view-collection/8f5715ec514865a07e6a?referrer=https%3A%2F%2Fapp.getpostman.com%2Frun-collection%2F8f5715ec514865a07e6a)
+
+- [System Databases and Name Service Switch](https://www.gnu.org/software/libc/manual/html_node/Name-Service-Switch.html)
