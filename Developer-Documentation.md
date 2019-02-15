@@ -56,7 +56,7 @@ cp libnss_aad.so.2 /lib/x86_64-linux-gnu/
 
     - Under "Select permissions", choose `Directory.Read.All`.
 
-2) libnss:
+2) NSS:
 
 `/etc/libnss-aad.conf`
 
