@@ -58,6 +58,8 @@ cp libnss_aad.so.2 /lib/x86_64-linux-gnu/
 
 2) NSS:
 
+*These instructions assume that the host system is either Debian or one of its derivatives.*
+
 `/etc/libnss-aad.conf`
 
 ```mustache
@@ -66,14 +68,22 @@ cp libnss_aad.so.2 /lib/x86_64-linux-gnu/
     "id": "{{client_id}}",
     "secret": "{{client_secret}}"
   },
-  "domain": "{{domain}}"
+  "domain": "{{domain}}",
+  "user": {
+    "group": "users",
+    "shell": "/bin/bash"
+  }
 }
 ```
+
+**NOTE: For now, `client_secret` must be base64-encoded.**
 
 `/etc/nsswitch.conf`
 
 ```
 passwd:         compat aad
+group:          compat
+shadow:         compat aad
 ```
 
 ## Tools
