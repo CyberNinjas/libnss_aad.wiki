@@ -88,15 +88,41 @@ shadow:         compat aad
 
 ## Tools
 
-- [id](https://www.gnu.org/software/coreutils/manual/coreutils.html#id-invocation)
+### Docker
+
+**Building the container**
+
+```terminal
+docker build . -t cyberninjas/libnss_aad
+```
+
+**Running the container**
+
+```terminal
+docker run -it cyberninjas/libnss_aad /bin/bash
+```
+
+**Running the container with local git repository mounted**
+
+```terminal
+docker run -v $(pwd):/usr/src/libnss_aad -it cyberninjas/libnss_aad /bin/bash
+```
+
+**NOTE: Running `gdb`, or `strace` in the container requires usage of the `--privileged` flag.**
+
+- [Docker run reference](https://docs.docker.com/engine/reference/run)
+
+### getent
+
+    gentent passwd $(whoami)
 
 - [getent](https://en.wikipedia.org/wiki/Getent)
 
-Examples:
+### id
 
     id $(whoami)
 
-    gentent passwd $(whoami)
+- [id: Print user identity](https://www.gnu.org/software/coreutils/manual/coreutils.html#id-invocation)
 
 ## Resources
 
